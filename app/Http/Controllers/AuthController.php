@@ -23,7 +23,7 @@ class AuthController extends Controller
             session(['user' => $request->username]);
             return redirect()->route('home');
         } 
-            return back()->with(['error', 'Username atau password salah!']);
+            return back()->with('error', 'Username atau password salah!');
         }
         public function logout()
         {

@@ -2,129 +2,124 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistem Manajemen Sepatu</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
 </head>
 <body>
 
-    <!-- navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="#">CIBADUYUT SHOES</a>
 
-            <div class="d-flex align-items-center ms-auto gap-2">
-                <button
-                    class="btn btn-outline-warning btn-sm"
-                    data-bs-toggle="modal"
-                    data-bs-target="#wishlistModal"
-                >
-                    ⭐ Wishlist (<span id="wishlist-count">0</span>)
-                </button>
-                <button id="btn-theme" class="btn btn-outline-light btn-sm">
-                    Mode Gelap
-                </button>
-                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="d-flex align-items-center ms-auto gap-2 py-2 py-lg-0">
+                    <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#wishlistModal">
+                        ⭐ Wishlist (<span id="wishlist-count">0</span>)
+                    </button>
+                    <button id="btn-theme" class="btn btn-outline-light btn-sm">
+                        Mode Gelap
+                    </button>
+                    
                     @if(session()->has('user'))
-                        <span class="text-white me-3">
-                            {{ session('user') }}
-                        </span>
-                        <a href="{{ route('logout') }}" class="btn btn-danger btn-sm">
-                            Logout
-                        </a>
+                        <span class="text-white mx-2 small">{{ session('user') }}</span>
+                        <a href="{{ route('logout') }}" class="btn btn-danger btn-sm">Logout</a>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-warning btn-sm">
-                            Login
-                        </a>
+                        <a href="{{ route('login') }}" class="btn btn-warning btn-sm">Login</a>
                     @endif
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- hero -->
-    <div class="hero text-center text-white d-flex align-items-center">
+    <div class="hero text-center text-white d-flex align-items-center" style="background-color: #222; height: 250px;">
         <div class="container">
             <h1>Sistem Manajemen Sepatu</h1>
             <p>Kelola Data Sepatu Dengan Mudah</p>
         </div>
     </div>
 
-    <!-- dashboard -->
     <div class="container mt-5">
         <div class="row text-center">
-            <div class="col-md-4">
-                <div class="card dashboard-card">
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm border-0">
                     <div class="card-body">
-                        <h5>Total Produk</h5>
-                        <h2>12</h2>
+                        <h5 class="text-muted">Total Produk</h5>
+                        <h2 class="fw-bold">12</h2>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card dashboard-card">
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm border-0">
                     <div class="card-body">
-                        <h5>Stok Tersedia</h5>
-                        <h2>85</h2>
+                        <h5 class="text-muted">Stok Tersedia</h5>
+                        <h2 class="fw-bold">85</h2>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card dashboard-card">
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm border-0">
                     <div class="card-body">
-                        <h5>Kategori</h5>
-                        <h2>3</h2>
+                        <h5 class="text-muted">Kategori</h5>
+                        <h2 class="fw-bold">3</h2>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- daftar sepatu -->
-    <div class="container mt-5">
+    <div class="d-flex justify-content-between mb-3">
         <h3 class="mb-4">Daftar Sepatu</h3>
-        <div class="row" id="container-barang">
+        <a href="{{ route('products') }}" class="text-decoration-none text-white mb-3">
+            Lihat Semua Produk >>>
+        </a>
+    </div>
 
             <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <img src="{{ asset('assets/NIKE_P_6000.jpg') }}" class="card-img-top" alt="sepatu" />
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ asset('assets/NIKE_P_6000.jpg') }}" class="card-img-top" alt="Nike P-6000">
                     <div class="card-body">
-                        <h5 class="card-title">Nike P-6000</h5>
-                        <p class="card-text harga-text">Harga: Rp 1.429.000</p>
-                        <p class="card-text stok-text">Stok: 10</p>
+                        <h5 class="card-title fw-bold">Nike P-6000</h5>
+                        <p class="card-text text-primary fw-semibold">Harga: Rp 1.429.000</p>
+                        <p class="card-text small text-muted">Stok: 10</p>
                         <div class="d-flex justify-content-between">
-                            <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
-                            <button class="btn btn-outline-danger btn-wishlist w-50">❤️ Wishlist</button>
+                            <button class="btn btn-primary w-50 me-2">Beli</button>
+                            <button class="btn btn-outline-danger w-50">❤️ Wishlist</button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <img src="{{ asset('assets/AIR_FORCE_1.jpg') }}" class="card-img-top" alt="sepatu" />
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ asset('assets/AIR_FORCE_1.jpg') }}" class="card-img-top" alt="Nike Air Force 1">
                     <div class="card-body">
-                        <h5 class="card-title">Nike Air Force 1</h5>
-                        <p class="card-text harga-text">Harga: Rp 1.259.000</p>
-                        <p class="card-text stok-text">Stok: 7</p>
+                        <h5 class="card-title fw-bold">Nike Air Force 1</h5>
+                        <p class="card-text text-primary fw-semibold">Harga: Rp 1.259.000</p>
+                        <p class="card-text small text-muted">Stok: 7</p>
                         <div class="d-flex justify-content-between">
-                            <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
-                            <button class="btn btn-outline-danger btn-wishlist w-50">❤️ Wishlist</button>
+                            <button class="btn btn-primary w-50 me-2">Beli</button>
+                            <button class="btn btn-outline-danger w-50">❤️ Wishlist</button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <img src="{{ asset('assets/AIR_JORDAN_1_LOW.jpg') }}" class="card-img-top" alt="sepatu" />
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ asset('assets/AIR_JORDAN_1_LOW.jpg') }}" class="card-img-top" alt="Nike Air Jordan 1">
                     <div class="card-body">
-                        <h5 class="card-title">Nike Air Jordan 1 Low</h5>
-                        <p class="card-text harga-text">Harga: Rp 1.729.000</p>
-                        <p class="card-text stok-text">Stok: 10</p>
+                        <h5 class="card-title fw-bold">Nike Air Jordan 1 Low</h5>
+                        <p class="card-text text-primary fw-semibold">Harga: Rp 1.729.000</p>
+                        <p class="card-text small text-muted">Stok: 10</p>
                         <div class="d-flex justify-content-between">
-                            <button class="btn btn-primary btn-detail w-50 me-2">Beli</button>
-                            <button class="btn btn-outline-danger btn-wishlist w-50">❤️ Wishlist</button>
+                            <button class="btn btn-primary w-50 me-2">Beli</button>
+                            <button class="btn btn-outline-danger w-50">❤️ Wishlist</button>
                         </div>
                     </div>
                 </div>
@@ -133,7 +128,6 @@
         </div>
     </div>
 
-    <!-- modal wishlist -->
     <div class="modal fade" id="wishlistModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -142,8 +136,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <ul class="list-group" id="daftar-wishlist">
-                    </ul>
+                    <ul class="list-group" id="daftar-wishlist"></ul>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
@@ -153,47 +146,43 @@
         </div>
     </div>
 
-    <!-- tambah sepatu -->
     <div class="container mt-5 mb-5">
-        <h3 class="mb-4">Tambah Sepatu</h3>
-        <div class="card p-4">
-            <form>
+        <h3 class="mb-4 fw-bold">Tambah Sepatu</h3>
+        <div class="card p-4 shadow-sm border-0">
+            <form action="#" method="POST">
+                @csrf
                 <div class="mb-3">
                     <label class="form-label">Nama Sepatu</label>
-                    <input type="text" class="form-control" placeholder="Masukkan nama sepatu" />
+                    <input type="text" class="form-control" name="name" placeholder="Masukkan nama sepatu" required>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label">Harga</label>
-                    <input type="number" class="form-control" placeholder="Masukkan harga" />
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Stok</label>
-                    <input type="number" class="form-control" placeholder="Masukkan Stok" />
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Harga</label>
+                        <input type="number" class="form-control" name="price" placeholder="Masukkan harga" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Stok</label>
+                        <input type="number" class="form-control" name="stock" placeholder="Masukkan stok" required>
+                    </div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Kategori</label>
-                    <select class="form-select">
-                        <option>Running</option>
-                        <option>Basket</option>
-                        <option>Casual</option>
+                    <select class="form-select" name="category">
+                        <option value="1">Running</option>
+                        <option value="2">Basket</option>
+                        <option value="3">Casual</option>
                     </select>
                 </div>
-                <button type="submit" class="btn btn-success">Simpan</button>
+                <button type="submit" class="btn btn-success px-4">Simpan Data Produk</button>
             </form>
         </div>
     </div>
 
-    <!-- footer -->
-    <footer class="bg-dark text-white text-center p-3">
-        &copy; 2026 Sistem Manajemen Sepatu Toko Sepatu.
+    <footer class="bg-dark text-white text-center p-3 mt-auto">
+        &copy; 2026 Cibaduyut Shoes - Sistem Manajemen Sepatu.
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
-    <script src=" {{ asset('js/script.js') }}"></script>
-
-<!-- bootstrap -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" ...></script>
-<script src=" {{ asset('js/script.js') }}"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
 </body>
 </html>
